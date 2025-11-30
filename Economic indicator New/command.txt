@@ -1,0 +1,2 @@
+docker build -t py-economic-indicator:latest . 
+docker run -d --name py-Economic -p 7055:80 py-economic-indicator
