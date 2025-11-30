@@ -83,7 +83,48 @@ class AllSymbolsTATillNow:
         except Exception as e:
             print("Error in Insetion: ",e)
             raise(e)
-        
+     
+
+class SymbolTATillDateRange:
+    def __init__(self) -> None:
+        pass
+
+    def process(self, symbol: str, fromDate: str, toDate: str) -> None:
+        try:
+            print(f"Processing for {symbol} from {fromDate} to {toDate}")
+            sqlQuery = f"""
+                SELECT dtDate as [date], symname, [open], [high], [low], [close]
+                FROM tblHistoryData
+                WHERE symname='{symbol}' AND dtDate BETWEEN '{fromDate}' AND '{toDate}'
+            """
+            df = db.fncGetDataAsPanda(sqlQuery, dbName='P3Data')
+            if len(df) < 26:
+                print(f"Less than 26 rows for {symbol} between {fromDate} and {toDate}")
+                return
+
+            # Perform technical analysis calculations
+            df = ta.get_rsi_with_ema(df, period=14)
+            df = ta.get_macd(df)
+            df = ta.get_bb(df)
+            df = ta.get_atr(df)
+            df.drop(['open', 'high', 'low', 'close'], axis=1, inplace=True)
+            df.dropna(inplace=True)
+            
+            if len(df) > 0:
+                self.insert_into_db(symbol, df)
+        except Exception as e:
+            print("Error in process:", e)
+            raise e
+
+    def insert_into_db(self, symbol, df):
+        try:
+            sqlHead = """INSERT INTO tblSymbols_TA (dtDate, SymName, RSI, MACD, Signal, Histogram, BB_Middle, BB_Up, BB_Down, ATR)
+                         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"""
+            db.fncSaveDataMany(sqlHead, list(zip(*map(df.get, df))), dbName='P3Data')
+            print(f"Inserted data for {symbol}")
+        except Exception as e:
+            print("Error in insertion:", e)
+            raise e
 
 # if __name__ == '__main__':
 #     obj=AllSymbolsTATillNow()

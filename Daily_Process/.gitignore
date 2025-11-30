@@ -1,0 +1,64 @@
+# Ignore Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Ignore IDE specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore Python package directories
+*.egg-info/
+dist/
+build/
+
+# Ignore pytest cache
+.pytest_cache/
+
+# Ignore environment variables
+.env
+.env.local
+
+# Ignore Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore SQLite databases (if used)
+*.sqlite3
+
+# Ignore logs and local development files
+logs/
+*.log
+*.sql
+*.sqlite
+*.csv
+
+# Ignore static and media files (if applicable)
+static/
+media/
+
+# Ignore coverage reports
+.coverage
+htmlcov/
+
+# Ignore macOS specific files
+.DS_Store
+
+# Ignore Windows specific files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Ignore local development settings
+settings/local.py
+
+# Ignore any other temporary files
+tmp/
+temp/

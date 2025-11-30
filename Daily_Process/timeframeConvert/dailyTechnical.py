@@ -10,10 +10,10 @@ class DailyTechnical:
         
     def main(self):
         try:
-            sqlQuery="""select B.* from  tblSymbol A
+            sqlQuery="""select B.* from  dbtrade.dbo.tblSymbol A
                         Cross APPLY(
                             select top 150 dtDate as [date],symname,[open],[high],[low],[close]
-                            from tblHistoryData as BB
+                            from p3data.dbo.tblHistoryData as BB
                             where A.SymName=BB.SymName and A.IsActivelyTrading=1
                             order by dtDate desc
                             ) as B 
@@ -22,6 +22,9 @@ class DailyTechnical:
             groupDF=df.groupby('symname')
             for symbol,symbolData in groupDF:
                 print(symbol)
+                # print("symbol data")
+                # print(symbolData)
+                # return
                 if len(symbolData)<26:
                     print("Less than 26 days data for daily TA",symbol)
                     continue
