@@ -1,2 +1,0 @@
-docker build -t py-fast-api-daily-process:latest .
-docker run -d --name py-daily-process -p 7055:80 py-fast-api-daily-process

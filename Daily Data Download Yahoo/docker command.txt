@@ -1,5 +1,0 @@
-uvicorn main:app --reload
-
-docker build -t python-data-download-api:latest .
-
-docker run -d --name python-data-download -p 8088:80 -v D:\docker_volume:/app python-data-download-api
